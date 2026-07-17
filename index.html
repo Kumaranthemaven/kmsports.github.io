@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KM Sports Arena — Sankarapuram | Multi-Sport Coaching for All Ages</title>
+<meta name="description" content="KM Sports Arena in Sankarapuram, Tamil Nadu — on-demand coaching and practice in Cricket, Football, Baseball, Tennis, Table Tennis and Badminton for kids, youth and adults.">
+<link rel="icon" href="assets/favicon-32.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --turf-dark:#0F2E1D;
+    --turf:#1B4332;
+    --turf-light:#2C5F45;
+    --chalk:#F1F3EF;
+    --chalk-dim:#E4E8E2;
+    --gold:#E3A712;
+    --clay:#B5482D;
+    --ink:#12201A;
+    --slate:#5B6961;
+    --line: rgba(255,255,255,0.14);
+    --radius: 4px;
+    --maxw: 1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--chalk);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit;}
+  h1,h2,h3{font-family:'Archivo Black', sans-serif; margin:0; line-height:1.05; letter-spacing:-0.01em;}
+  .eyebrow{
+    font-family:'Barlow Condensed', sans-serif;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.18em;
+    font-size:13px;
+    color:var(--gold);
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+  .mono{font-family:'Space Mono', monospace;}
+  section{padding:96px 0;}
+  @media (max-width:720px){ section{padding:64px 0;} }
+
+  :focus-visible{outline:3px solid var(--gold); outline-offset:2px;}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(15,46,29,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:0 24px;
+    display:flex; align-items:center; justify-content:space-between;
+    height:68px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; color:var(--chalk); text-decoration:none;}
+  .brand-badge{
+    width:34px; height:34px; border-radius:50%;
+    background:var(--turf); border:2px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Archivo Black'; font-size:12px; color:var(--chalk);
+  }
+  .brand-name{font-family:'Barlow Condensed'; font-weight:700; font-size:19px; letter-spacing:0.04em; text-transform:uppercase;}
+  .nav-links{display:flex; gap:28px; list-style:none; margin:0; padding:0;}
+  .nav-links a{
+    color:var(--chalk-dim); text-decoration:none; font-size:14px;
+    font-family:'Barlow Condensed'; font-weight:600; letter-spacing:0.06em; text-transform:uppercase;
+    padding:6px 2px; border-bottom:2px solid transparent;
+  }
+  .nav-links a:hover{border-bottom-color:var(--gold); color:var(--chalk);}
+  .nav-cta{
+    background:var(--gold); color:var(--ink); text-decoration:none;
+    font-family:'Barlow Condensed'; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; font-size:14px;
+    padding:10px 18px; border-radius:var(--radius);
+  }
+  .nav-cta:hover{background:#f0b52a;}
+  .nav-toggle{display:none; background:none; border:1px solid var(--line); color:var(--chalk); width:42px; height:42px; border-radius:4px; cursor:pointer;}
+  @media (max-width:860px){
+    .nav-links{position:fixed; top:68px; left:0; right:0; background:var(--turf-dark); flex-direction:column; padding:20px 24px; gap:16px; border-bottom:1px solid var(--line); transform:translateY(-140%); transition:transform .25s ease;}
+    .nav-links.open{transform:translateY(0);}
+    .nav-cta{display:none;}
+    .nav-toggle{display:block;}
+  }
+
+  /* ---------- HERO / SCOREBOARD ---------- */
+  .hero{
+    position:relative;
+    background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 64px),
+      radial-gradient(ellipse at 20% -10%, rgba(227,167,18,0.16), transparent 55%),
+      linear-gradient(180deg, var(--turf-dark), #0A2113 85%);
+    color:var(--chalk);
+    padding:150px 0 90px;
+    overflow:hidden;
+  }
+  .hero-inner{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+  .badge-live{
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--line); border-radius:100px; padding:6px 14px 6px 10px;
+    font-family:'Barlow Condensed'; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; font-size:13px;
+    color:var(--chalk-dim); margin-bottom:26px;
+  }
+  .dot{width:8px; height:8px; border-radius:50%; background:#4ADE80; box-shadow:0 0 0 0 rgba(74,222,128,.6); animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55);}70%{box-shadow:0 0 0 10px rgba(74,222,128,0);}100%{box-shadow:0 0 0 0 rgba(74,222,128,0);}}
+
+  .hero h1{
+    font-size:clamp(40px, 6.6vw, 84px);
+    max-width:14ch;
+  }
+  .hero h1 .accent{color:var(--gold);}
+  .hero-sub{
+    max-width:52ch; font-size:19px; color:var(--chalk-dim); margin-top:22px;
+  }
+  .hero-ctas{display:flex; gap:16px; margin-top:36px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; text-decoration:none;
+    font-family:'Barlow Condensed'; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; font-size:16px;
+    padding:15px 26px; border-radius:var(--radius); border:2px solid transparent; cursor:pointer;
+  }
+  .btn-primary{background:var(--gold); color:var(--ink);}
+  .btn-primary:hover{background:#f0b52a;}
+  .btn-ghost{border-color:var(--line); color:var(--chalk);}
+  .btn-ghost:hover{border-color:var(--chalk);}
+  .btn-clay{background:var(--clay); color:var(--chalk);}
+  .btn-clay:hover{background:#c8532f;}
+
+  /* split-flap ticker under hero */
+  .flap-strip{
+    margin-top:64px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    overflow:hidden; white-space:nowrap; position:relative;
+  }
+  .flap-track{display:inline-flex; gap:56px; padding:16px 0; animation:scroll-left 26s linear infinite;}
+  .flap-strip:hover .flap-track{animation-play-state:paused;}
+  @keyframes scroll-left{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  .flap-item{
+    font-family:'Barlow Condensed'; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; font-size:15px;
+    color:var(--chalk-dim); display:inline-flex; align-items:center; gap:14px;
+  }
+  .flap-item::before{content:"●"; color:var(--gold); font-size:8px;}
+
+  /* ---------- SECTION HEADS ---------- */
+  .section-head{max-width:640px; margin-bottom:48px;}
+  .section-head h2{font-size:clamp(28px,4vw,42px); margin-top:10px;}
+  .section-head p{color:var(--slate); font-size:17px; margin-top:14px;}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--chalk);}
+  .about-grid{display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:start;}
+  @media (max-width:860px){ .about-grid{grid-template-columns:1fr;} }
+  .about-copy p{font-size:17px; color:#2c352f;}
+  .about-copy p + p{margin-top:16px;}
+  .stat-board{
+    background:var(--turf-dark); border-radius:6px; padding:28px; color:var(--chalk);
+    display:grid; grid-template-columns:1fr 1fr; gap:0;
+  }
+  .stat{padding:18px; border-bottom:1px solid var(--line);}
+  .stat:nth-child(odd){border-right:1px solid var(--line);}
+  .stat-num{font-family:'Space Mono'; font-weight:700; font-size:34px; color:var(--gold);}
+  .stat-label{font-family:'Barlow Condensed'; text-transform:uppercase; letter-spacing:0.08em; font-size:13px; color:var(--chalk-dim); margin-top:4px;}
+
+  /* ---------- PROGRAMS GRID ---------- */
+  .programs{background:var(--chalk-dim);}
+  .prog-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:20px;}
+  @media (max-width:940px){ .prog-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:640px){ .prog-grid{grid-template-columns:1fr;} }
+  .prog-card{
+    background:var(--chalk); border:1px solid #d8ddd4; border-radius:6px; padding:26px;
+    position:relative; overflow:hidden; transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .prog-card:hover{transform:translateY(-4px); box-shadow:0 14px 30px rgba(18,32,26,0.1);}
+  .prog-card::before{content:""; position:absolute; top:0; left:0; right:0; height:5px; background:var(--turf);}
+  .prog-card:nth-child(even)::before{background:var(--clay);}
+  .prog-icon{width:52px; height:52px; margin-bottom:16px;}
+  .prog-card h3{font-family:'Barlow Condensed'; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; font-size:22px;}
+  .prog-card p{color:var(--slate); font-size:15px; margin:10px 0 14px;}
+  .tag-row{display:flex; gap:8px; flex-wrap:wrap;}
+  .tag{
+    font-family:'Space Mono'; font-size:11px; background:rgba(27,67,50,0.08); color:var(--turf);
+    padding:4px 8px; border-radius:3px; border:1px solid rgba(27,67,50,0.2);
+  }
+
+  /* ---------- SCHEDULE / DEPARTURE BOARD ---------- */
+  .board-section{background:var(--turf-dark); color:var(--chalk);}
+  .board-section .section-head p{color:var(--chalk-dim);}
+  .board{
+    border:1px solid var(--line); border-radius:6px; overflow:hidden;
+  }
+  .board-row{
+    display:grid; grid-template-columns:1.3fr 1fr 1.4fr 1.1fr;
+    border-bottom:1px solid var(--line);
+  }
+  .board-row.head{background:rgba(255,255,255,0.04);}
+  .board-row:last-child{border-bottom:none;}
+  .board-cell{padding:16px 18px; font-size:14px;}
+  .board-row.head .board-cell{
+    font-family:'Barlow Condensed'; text-transform:uppercase; letter-spacing:0.1em; font-size:12px; color:var(--gold); font-weight:700;
+  }
+  .board-row:not(.head) .board-cell:first-child{font-family:'Barlow Condensed'; font-weight:700; letter-spacing:0.03em; font-size:17px; text-transform:uppercase;}
+  .board-row:not(.head) .board-cell.mono{color:var(--chalk-dim);}
+  .flip-in{opacity:0; transform:translateY(10px); animation:flipin .5s ease forwards;}
+  @keyframes flipin{ to{opacity:1; transform:translateY(0);} }
+  @media (max-width:760px){
+    .board-row{grid-template-columns:1fr; }
+    .board-row.head{display:none;}
+    .board-row:not(.head){padding:14px 0 4px; border-bottom:1px solid var(--line);}
+    .board-cell{padding:6px 18px;}
+    .board-row:not(.head) .board-cell:not(:first-child)::before{
+      content:attr(data-label); display:block; font-family:'Barlow Condensed'; color:var(--gold); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:2px;
+    }
+  }
+
+  /* ---------- FEES ---------- */
+  .fees{background:var(--chalk);}
+  .fee-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  @media (max-width:940px){ .fee-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:640px){ .fee-grid{grid-template-columns:1fr;} }
+  .fee-card{
+    background:var(--chalk); border:1px dashed #b9c2b7; border-radius:6px; padding:24px;
+    position:relative;
+  }
+  .fee-card.highlight{border:2px solid var(--gold); background:#fffaf0;}
+  .fee-ribbon{
+    position:absolute; top:-12px; right:16px; background:var(--gold); color:var(--ink);
+    font-family:'Barlow Condensed'; font-weight:700; text-transform:uppercase; font-size:11px; letter-spacing:0.08em;
+    padding:4px 10px; border-radius:3px;
+  }
+  .fee-name{font-family:'Barlow Condensed'; text-transform:uppercase; font-weight:700; letter-spacing:0.04em; font-size:18px; color:var(--turf);}
+  .fee-price{font-family:'Space Mono'; font-weight:700; font-size:30px; margin-top:8px;}
+  .fee-price span{font-size:14px; color:var(--slate); font-weight:400;}
+  .fee-desc{color:var(--slate); font-size:14px; margin-top:10px;}
+  .fee-note{margin-top:36px; font-size:13px; color:var(--slate); border-top:1px solid #d8ddd4; padding-top:18px;}
+
+  /* ---------- FACILITY / TIMINGS ---------- */
+  .facility{background:var(--chalk-dim);}
+  .fac-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px;}
+  @media (max-width:860px){ .fac-grid{grid-template-columns:1fr;} }
+  .hours-table{width:100%; border-collapse:collapse; font-family:'Space Mono'; font-size:14px;}
+  .hours-table td{padding:10px 4px; border-bottom:1px solid #d8ddd4;}
+  .hours-table td:first-child{font-family:'Barlow Condensed'; font-size:15px; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink);}
+  .hours-table td:last-child{text-align:right; color:var(--turf);}
+  .amenity-list{list-style:none; margin:0; padding:0; display:grid; gap:12px;}
+  .amenity-list li{display:flex; gap:12px; align-items:flex-start; font-size:15px; color:#2c352f;}
+  .amenity-list li::before{content:"✓"; color:var(--turf); font-weight:700; margin-top:2px;}
+
+  /* ---------- FLYER ---------- */
+  .flyer-section{background:var(--turf-dark); color:var(--chalk); position:relative; overflow:hidden;}
+  .flyer-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:48px; align-items:center;}
+  @media (max-width:860px){ .flyer-grid{grid-template-columns:1fr;} }
+  .flyer-copy p{color:var(--chalk-dim); font-size:16px;}
+  .flyer-frame{
+    border:8px solid var(--chalk); border-radius:4px; box-shadow:0 30px 60px rgba(0,0,0,0.45);
+    transform:rotate(-1.2deg); transition:transform .3s ease; max-width:420px; margin:0 auto;
+  }
+  .flyer-frame:hover{transform:rotate(0deg);}
+  .flyer-actions{margin-top:26px; display:flex; gap:14px; flex-wrap:wrap;}
+
+  /* ---------- LOCATION ---------- */
+  .location{background:var(--chalk);}
+  .loc-grid{display:grid; grid-template-columns:1fr 1fr; gap:32px;}
+  @media (max-width:860px){ .loc-grid{grid-template-columns:1fr;} }
+  .loc-card{background:var(--chalk-dim); border-radius:6px; padding:28px;}
+  .loc-card dt{font-family:'Barlow Condensed'; text-transform:uppercase; letter-spacing:0.08em; font-size:12px; color:var(--turf); font-weight:700; margin-top:18px;}
+  .loc-card dt:first-child{margin-top:0;}
+  .loc-card dd{margin:4px 0 0; font-size:16px;}
+  .map-frame{border:0; width:100%; height:100%; min-height:320px; border-radius:6px;}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{background:var(--turf-dark); color:var(--chalk-dim); padding:64px 0 28px;}
+  .foot-grid{display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:32px; padding-bottom:36px; border-bottom:1px solid var(--line);}
+  @media (max-width:760px){ .foot-grid{grid-template-columns:1fr;} }
+  .foot-brand{display:flex; align-items:center; gap:10px; margin-bottom:14px;}
+  footer h4{font-family:'Barlow Condensed'; text-transform:uppercase; letter-spacing:0.08em; font-size:13px; color:var(--gold); margin-bottom:14px;}
+  footer ul{list-style:none; padding:0; margin:0; display:grid; gap:10px; font-size:14px;}
+  footer a{text-decoration:none;}
+  footer a:hover{color:var(--chalk);}
+  .bottom-bar{display:flex; justify-content:space-between; padding-top:22px; font-size:13px; color:var(--slate); flex-wrap:wrap; gap:10px;}
+
+  ::selection{background:var(--gold); color:var(--ink);}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-badge">KM</span>
+      <span class="brand-name">KM Sports Arena</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#programs">Sports</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#fees">Fees</a></li>
+      <li><a href="#facility">Facility</a></li>
+      <li><a href="#flyer">Flyer</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="mailto:kumaranthemaven@gmail.com?subject=Free%20Trial%20Booking%20-%20KM%20Sports%20Arena">Book Free Trial</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="badge-live"><span class="dot"></span> Now enrolling — opening batch, Sankarapuram</div>
+    <h1>Six sports. Every age.<br>Coaching <span class="accent">on your schedule.</span></h1>
+    <p class="hero-sub">KM Sports Arena is Sankarapuram's new home ground for Cricket, Football, Baseball, Tennis, Table Tennis and Badminton — group programs, personal coaching, and on-demand practice slots for kids, youth and adults.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="mailto:kumaranthemaven@gmail.com?subject=Free%20Trial%20Booking%20-%20KM%20Sports%20Arena">Book a Free Trial Session</a>
+      <a class="btn btn-ghost" href="#flyer">View Opening Flyer</a>
+    </div>
+  </div>
+  <div class="flap-strip">
+    <div class="flap-track">
+      <span class="flap-item">Cricket nets · morning &amp; evening</span>
+      <span class="flap-item">Football turf · group &amp; personal</span>
+      <span class="flap-item">Baseball coaching · beginners welcome</span>
+      <span class="flap-item">Tennis courts · on demand</span>
+      <span class="flap-item">Table tennis · all skill levels</span>
+      <span class="flap-item">Badminton courts · kids to seniors</span>
+      <span class="flap-item">Cricket nets · morning &amp; evening</span>
+      <span class="flap-item">Football turf · group &amp; personal</span>
+      <span class="flap-item">Baseball coaching · beginners welcome</span>
+      <span class="flap-item">Tennis courts · on demand</span>
+      <span class="flap-item">Table tennis · all skill levels</span>
+      <span class="flap-item">Badminton courts · kids to seniors</span>
+    </div>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy">
+      <span class="eyebrow">About the arena</span>
+      <h2>A ground built for Sankarapuram's next generation of players</h2>
+      <p>KM Sports Arena was founded to give our own town what bigger cities have long had: proper coaching, proper courts, and a place where kids, youth and adults can all train seriously — without needing to travel elsewhere.</p>
+      <p>We run structured group batches for beginners, personal one-on-one coaching for players chasing a specific goal, and on-demand practice sessions for anyone who just wants court or net time. Every program is built around the player's age, current level and how often they can actually show up.</p>
+      <p>The arena is founded and personally coached by <strong>Kumaran Murugan</strong>, who leads our opening batch of programs across all six sports.</p>
+    </div>
+    <div class="stat-board">
+      <div class="stat"><div class="stat-num">06</div><div class="stat-label">Sports coached</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-label">Age tiers, 6 to 60+</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-label">Days a week</div></div>
+      <div class="stat"><div class="stat-num">1:1</div><div class="stat-label">Personal coaching option</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="programs" id="programs">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Programs</span>
+      <h2>Pick a sport, pick a format</h2>
+      <p>Every sport below runs as a group batch, personal coaching, or a pay-as-you-play on-demand session — same coaches, same courts.</p>
+    </div>
+    <div class="prog-grid">
+
+      <article class="prog-card">
+        <svg class="prog-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="14" y1="50" x2="40" y2="16" stroke="#1B4332" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="14" cy="50" rx="10" ry="7" stroke="#1B4332" stroke-width="3" transform="rotate(-35 14 50)"/>
+          <circle cx="46" cy="12" r="6" fill="#B5482D"/>
+        </svg>
+        <h3>Cricket</h3>
+        <p>Batting, bowling and fielding drills in the nets, with match-simulation practice for competitive players.</p>
+        <div class="tag-row"><span class="tag">Ages 6+</span><span class="tag">Nets &amp; pitch</span></div>
+      </article>
+
+      <article class="prog-card">
+        <svg class="prog-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="20" stroke="#1B4332" stroke-width="3"/>
+          <path d="M32 12 L38 24 L28 30 L20 22 Z" fill="#1B4332"/>
+          <path d="M52 32 L40 30 L38 40 L48 46 Z" fill="#1B4332"/>
+        </svg>
+        <h3>Football</h3>
+        <p>Ball control, passing and small-sided games on our practice turf for every level, from first-touch to tactics.</p>
+        <div class="tag-row"><span class="tag">Ages 6+</span><span class="tag">Turf ground</span></div>
+      </article>
+
+      <article class="prog-card">
+        <svg class="prog-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="12" y1="14" x2="42" y2="44" stroke="#1B4332" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="10" cy="12" r="7" stroke="#B5482D" stroke-width="3"/>
+        </svg>
+        <h3>Baseball</h3>
+        <p>Batting stance, pitching form and catching fundamentals, taught from the ground up for new and returning players.</p>
+        <div class="tag-row"><span class="tag">Ages 8+</span><span class="tag">Open ground</span></div>
+      </article>
+
+      <article class="prog-card">
+        <svg class="prog-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="26" cy="20" rx="12" ry="16" stroke="#1B4332" stroke-width="3"/>
+          <line x1="26" y1="36" x2="26" y2="54" stroke="#1B4332" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="46" cy="46" r="6" fill="#B5482D"/>
+        </svg>
+        <h3>Tennis</h3>
+        <p>Groundstrokes, serve technique and match play on court, with drills scaled to junior, teen and adult players.</p>
+        <div class="tag-row"><span class="tag">Ages 7+</span><span class="tag">Hard court</span></div>
+      </article>
+
+      <article class="prog-card">
+        <svg class="prog-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="26" cy="20" rx="12" ry="14" fill="#1B4332"/>
+          <rect x="23" y="32" width="6" height="20" rx="3" fill="#1B4332"/>
+          <circle cx="46" cy="44" r="5" fill="#B5482D"/>
+        </svg>
+        <h3>Table Tennis</h3>
+        <p>Grip, footwork and spin fundamentals for beginners, plus fast-paced rally training for advancing players.</p>
+        <div class="tag-row"><span class="tag">All ages</span><span class="tag">Indoor tables</span></div>
+      </article>
+
+      <article class="prog-card">
+        <svg class="prog-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="32" cy="16" rx="6" ry="9" fill="#1B4332"/>
+          <path d="M26 22 L38 22 L46 44 L18 44 Z" stroke="#B5482D" stroke-width="3"/>
+        </svg>
+        <h3>Badminton</h3>
+        <p>Racquet control, footwork patterns and doubles strategy across our indoor courts for kids through seniors.</p>
+        <div class="tag-row"><span class="tag">Ages 6+</span><span class="tag">Indoor court</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="board-section" id="schedule">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Weekly board</span>
+      <h2>Today's slots, sport by sport</h2>
+      <p>A sample of our standing weekly slots. On-demand bookings can be added around these — email us your preferred day and time.</p>
+    </div>
+    <div class="board">
+      <div class="board-row head">
+        <div class="board-cell">Sport</div>
+        <div class="board-cell">Ages</div>
+        <div class="board-cell">Format</div>
+        <div class="board-cell">Typical slots</div>
+      </div>
+
+      <div class="board-row flip-in" style="animation-delay:.05s">
+        <div class="board-cell">Cricket</div>
+        <div class="board-cell mono" data-label="Ages">6 – 40+</div>
+        <div class="board-cell mono" data-label="Format">Group / 1-on-1 / On-demand</div>
+        <div class="board-cell mono" data-label="Slots">06:00–08:00 · 16:30–19:00</div>
+      </div>
+      <div class="board-row flip-in" style="animation-delay:.10s">
+        <div class="board-cell">Football</div>
+        <div class="board-cell mono" data-label="Ages">6 – 35</div>
+        <div class="board-cell mono" data-label="Format">Group / On-demand</div>
+        <div class="board-cell mono" data-label="Slots">17:00–19:00 daily</div>
+      </div>
+      <div class="board-row flip-in" style="animation-delay:.15s">
+        <div class="board-cell">Baseball</div>
+        <div class="board-cell mono" data-label="Ages">8 – 30</div>
+        <div class="board-cell mono" data-label="Format">Group / 1-on-1</div>
+        <div class="board-cell mono" data-label="Slots">Weekends, 07:00–09:00</div>
+      </div>
+      <div class="board-row flip-in" style="animation-delay:.20s">
+        <div class="board-cell">Tennis</div>
+        <div class="board-cell mono" data-label="Ages">7 – 60+</div>
+        <div class="board-cell mono" data-label="Format">1-on-1 / On-demand</div>
+        <div class="board-cell mono" data-label="Slots">06:00–09:00 · 17:00–20:00</div>
+      </div>
+      <div class="board-row flip-in" style="animation-delay:.25s">
+        <div class="board-cell">Table Tennis</div>
+        <div class="board-cell mono" data-label="Ages">All ages</div>
+        <div class="board-cell mono" data-label="Format">Group / On-demand</div>
+        <div class="board-cell mono" data-label="Slots">Open all day, indoor</div>
+      </div>
+      <div class="board-row flip-in" style="animation-delay:.30s">
+        <div class="board-cell">Badminton</div>
+        <div class="board-cell mono" data-label="Ages">6 – 60+</div>
+        <div class="board-cell mono" data-label="Format">Group / 1-on-1 / On-demand</div>
+        <div class="board-cell mono" data-label="Slots">06:00–08:30 · 18:00–21:00</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fees" id="fees">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Fees</span>
+      <h2>Simple, pay-for-what-you-use pricing</h2>
+      <p>All fees are per sport. Every new player starts with a free trial session before choosing a plan — indicative pricing for our opening batch, in Indian Rupees.</p>
+    </div>
+    <div class="fee-grid">
+
+      <div class="fee-card">
+        <div class="fee-name">Trial Session</div>
+        <div class="fee-price">FREE<span> · one-time</span></div>
+        <p class="fee-desc">One full session with a coach, any sport, no commitment. The starting point for every new player.</p>
+      </div>
+
+      <div class="fee-card highlight">
+        <div class="fee-ribbon">Most popular</div>
+        <div class="fee-name">Group Coaching</div>
+        <div class="fee-price">₹1,200<span> / month</span></div>
+        <p class="fee-desc">8–10 sessions a month in a small batch, grouped by age and skill level. Kids and youth pricing.</p>
+      </div>
+
+      <div class="fee-card">
+        <div class="fee-name">Personal 1-on-1</div>
+        <div class="fee-price">₹600<span> / session</span></div>
+        <p class="fee-desc">One coach, one player. Booked on demand around the player's own schedule and goals.</p>
+      </div>
+
+      <div class="fee-card">
+        <div class="fee-name">On-Demand Practice</div>
+        <div class="fee-price">₹150<span> / hour</span></div>
+        <p class="fee-desc">Court, net or ground time without a coach — for players who just want to practice on their own.</p>
+      </div>
+
+      <div class="fee-card">
+        <div class="fee-name">Multi-Sport Combo</div>
+        <div class="fee-price">₹2,000<span> / month</span></div>
+        <p class="fee-desc">Group coaching across any two sports for one monthly fee — popular with youth players who play more than one.</p>
+      </div>
+
+      <div class="fee-card">
+        <div class="fee-name">Adult &amp; Senior Batch</div>
+        <div class="fee-price">₹1,500<span> / month</span></div>
+        <p class="fee-desc">Fitness-paced group coaching for adults and seniors returning to sport, at a comfortable intensity.</p>
+      </div>
+
+    </div>
+    <p class="fee-note">Fees are indicative for our founding enrolment in Sankarapuram and may be revised as batches fill. Sibling and multi-month discounts are available on request — write to us for the current fee sheet.</p>
+  </div>
+</section>
+
+<section class="facility" id="facility">
+  <div class="wrap fac-grid">
+    <div>
+      <span class="eyebrow">Facility hours</span>
+      <h2 style="font-size:32px; margin-top:10px;">Open every day, on-demand slots included</h2>
+      <table class="hours-table">
+        <tr><td>Monday – Friday</td><td>6:00 AM – 9:00 PM</td></tr>
+        <tr><td>Saturday</td><td>6:00 AM – 9:30 PM</td></tr>
+        <tr><td>Sunday</td><td>7:00 AM – 8:00 PM</td></tr>
+        <tr><td>On-demand booking</td><td>Same-day, by email</td></tr>
+      </table>
+    </div>
+    <div>
+      <span class="eyebrow">What's included</span>
+      <h2 style="font-size:32px; margin-top:10px;">Built for first-time players and serious ones alike</h2>
+      <ul class="amenity-list">
+        <li>Coaching and playing equipment provided for beginners across all six sports</li>
+        <li>Batches split by age group — kids, youth, and adults train separately</li>
+        <li>Drinking water, seating and waiting area for parents</li>
+        <li>Flexible on-demand booking for players who can't commit to fixed weekly slots</li>
+        <li>Progress check-ins with your coach every month</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="flyer-section" id="flyer">
+  <div class="wrap flyer-grid">
+    <div class="flyer-copy">
+      <span class="eyebrow">Opening flyer</span>
+      <h2 style="font-size:36px; margin-top:10px;">Share the word — grand opening in Sankarapuram</h2>
+      <p>Save, print or share this flyer with anyone in Sankarapuram looking for coaching in cricket, football, baseball, tennis, table tennis or badminton. Our founding-batch trial offer is on it too.</p>
+      <div class="flyer-actions">
+        <a class="btn btn-primary" href="assets/flyer.png" download>Download Flyer</a>
+        <a class="btn btn-ghost" href="assets/flyer.png" target="_blank" rel="noopener">Open Full Size</a>
+      </div>
+    </div>
+    <div>
+      <img class="flyer-frame" src="assets/flyer.png" alt="KM Sports Arena grand opening flyer — Sankarapuram, Tamil Nadu. Cricket, Football, Baseball, Tennis, Table Tennis, Badminton. Ages 6 to 60+. Group, 1-on-1 and on-demand coaching. First session free. Contact kumaranthemaven@gmail.com.">
+    </div>
+  </div>
+</section>
+
+<section class="location" id="location">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Location</span>
+      <h2>Find us in Sankarapuram</h2>
+      <p>Walk-ins are welcome during facility hours — write to us first if you'd like a coach reserved for your visit.</p>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-card">
+        <dl>
+          <dt>Address</dt>
+          <dd>KM Sports Arena, Sankarapuram, Tamil Nadu, India</dd>
+          <dt>Email</dt>
+          <dd><a href="mailto:kumaranthemaven@gmail.com">kumaranthemaven@gmail.com</a></dd>
+          <dt>Founder &amp; Head Coach</dt>
+          <dd>Kumaran Murugan</dd>
+          <dt>Booking</dt>
+          <dd>On-demand slots and trial sessions by email — mention your preferred sport and age group.</dd>
+        </dl>
+      </div>
+      <iframe class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Sankarapuram,+Tamil+Nadu,+India&output=embed"
+        title="Map showing Sankarapuram, Tamil Nadu"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <span class="brand-badge">KM</span>
+          <span class="brand-name" style="color:var(--chalk);">KM Sports Arena</span>
+        </div>
+        <p style="max-width:34ch; font-size:14px;">On-demand coaching and practice in Cricket, Football, Baseball, Tennis, Table Tennis and Badminton — for kids, youth and adults in Sankarapuram, Tamil Nadu.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#programs">Sports offered</a></li>
+          <li><a href="#schedule">Weekly schedule</a></li>
+          <li><a href="#fees">Fees</a></li>
+          <li><a href="#flyer">Opening flyer</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a href="mailto:kumaranthemaven@gmail.com">kumaranthemaven@gmail.com</a></li>
+          <li>Sankarapuram, Tamil Nadu, India</li>
+          <li>Owner: Kumaran Murugan</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom-bar">
+      <span>© <span id="year"></span> KM Sports Arena, Sankarapuram. All rights reserved.</span>
+      <span>Built for players of every age.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
+</script>
+
+</body>
+</html>
